@@ -55,6 +55,7 @@ SHOW GRANTS FOR 'example_user'@'%';
 | log_bin_basename | Binlog 파일 기본 경로 |
 | gtid_mode | GTID 사용 여부 |
 | enforce_gtid_consistency | GTID 일관성 강제 여부 |
+
 왜 모두 필요한가?
 1. Debezium이 초기 스냅샷을 가져올 때 → SELECT
 2. 실시간 Binlog 구독할 때 → REPLICATION SLAVE
