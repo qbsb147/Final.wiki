@@ -4,17 +4,17 @@
 <summary>개발 환경 구축</summary>
 
 ### Websocket
-[설정](./websocket/setting)
+- [설정](./websocket/setting)
 
 ### Kafka
-[설치법](./kafka/install)
-[설정](./kafka/setting)
+- [설치법](./kafka/install)
+- [설정](./kafka/setting)
 
 ### Redis
-[설치법](./redis/install)
+- [설치법](./redis/install)
 
 ### Debezium
-[설정](./debezium/setting)
+- [설정](./debezium/setting)
 
 </details>
 
