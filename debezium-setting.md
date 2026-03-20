@@ -56,8 +56,10 @@ SHOW GRANTS FOR 'example_user'@'%';
 SHOW VARIABLES LIKE 'log_bin';
 
 -- Binlog 포맷 (ROW, STATEMENT, MIXED)
-SHOW VARIABLES LIKE 'binlog_format';
-
+SHOW VARIABLES LIKE 'binlog_format';  
+| STATEMENT | SQL 문장 그대로를 Binlog에 기록 |
+| ROW | 실제 변경된 행 데이터를 Binlog에 기록 |
+| MIXED | 상황에 따라 STATEMENT 또는 ROW를 자동 선택 |
 -- 서버 ID
 SHOW VARIABLES LIKE 'server_id';
 
