@@ -25,7 +25,7 @@
 - [이벤트리스너](./spring/eventListener)
 
 ### Pub/Sub 기반 메세지 처리(Redis)
-- [Pub/Sub](./redis/PubSub]
+- [Pub/Sub](./redis/PubSub)
 </details>
 
 <details>
