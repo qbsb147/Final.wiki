@@ -24,7 +24,7 @@ kafka/
 (별도 plugin.path 설정 없이 사용 가능)  
 
 ### 🧩 4. MySQL 드라이버 추가
-👉 [MySQL Connector/J 다운로드](https://dev.mysql.com/downloads/connector/j/)
+👉 [MySQL Connector/J 다운로드](https://dev.mysql.com/downloads/connector/j/)  
 ZIP 다운로드 후 .jar 추출
 ```bash
 kafka/
