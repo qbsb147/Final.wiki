@@ -125,14 +125,14 @@ kafka:
 ```
 ### 🔹 설명
 1. Consumer 설정
-group-id: Kafka 컨슈머 그룹 지정, 오프셋 공유를 통해 여러 인스턴스에서 메시지 처리 가능
-auto-offset-reset: earliest: 새로운 그룹이면 토픽 처음부터 읽음
-ErrorHandlingDeserializer + JsonDeserializer: JSON 메시지 역직렬화, 오류 발생 시 안전하게 처리
-spring.json.trusted.packages: JSON 역직렬화 가능한 패키지 제한, 보안용
-isolation.level: read_committed: Debezium에서 트랜잭션 단위로 커밋된 데이터만 읽기
+group-id: Kafka 컨슈머 그룹 지정, 오프셋 공유를 통해 여러 인스턴스에서 메시지 처리 가능  
+auto-offset-reset: earliest: 새로운 그룹이면 토픽 처음부터 읽음  
+ErrorHandlingDeserializer + JsonDeserializer: JSON 메시지 역직렬화, 오류 발생 시 안전하게 처리  
+spring.json.trusted.packages: JSON 역직렬화 가능한 패키지 제한, 보안용  
+isolation.level: read_committed: Debezium에서 트랜잭션 단위로 커밋된 데이터만 읽기  
 2. Producer 설정
-JSON 직렬화, 문자열 키 사용
-enable.idempotence: true: 중복 메시지 방지, 멱등성 적용(Exactly-Once Semantics)
+JSON 직렬화, 문자열 키 사용  
+enable.idempotence: true: 중복 메시지 방지, 멱등성 적용(Exactly-Once Semantics)  
 
 ## 💡 요약:
 ### 🔹 동작 흐름
