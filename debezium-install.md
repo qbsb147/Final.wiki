@@ -14,7 +14,6 @@ tar -xvzf debezium-connector-mysql-3.4.0.Final-plugin.tar.gz
 👉 폴더 형태로 생성됨 (여러 jar 포함)
 
 ### 📂 3. Kafka 라이브러리 경로에 복사
-
 압축 해제한 폴더를 Kafka 경로에 복사
 ```bash
 kafka/
@@ -31,3 +30,24 @@ ZIP 다운로드 후 .jar 추출
 kafka/
  └── libs/
      └── mysql-connector-j-9.5.0.jar
+```
+
+### ⚙️ 5. Kafka Connect 설정 (Standalone)
+파일: `config/connect-standalone.properties`
+```properties
+plugin.path=C:/kafka_2.13-4.1.1/plugins
+```
+
+### 🔍 동작 구조
+`MySQL → Debezium Connector → Kafka → Consumer`
+- Debezium → plugins에서 로드
+- MySQL 드라이버 → libs에서 로드
+- plugin.path → 플러그인 위치 지정
+
+❗ 보충 (중요 개념)
+- Standalone 모드
+> - 단일 서버 / 단일 프로세스
+> - 실습, 테스트용
+- Distributed 모드
+> - 여러 워커로 구성
+> - 운영 환경
