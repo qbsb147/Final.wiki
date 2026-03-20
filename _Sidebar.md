@@ -14,6 +14,7 @@
 - 📦 [설치법](./redis-install)
 
 ### Debezium
+- 📦 [설치법](./debezium-install)
 - ⚙️ [설정](./debezium-setting)
 
 </details>
