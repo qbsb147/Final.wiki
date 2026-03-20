@@ -14,7 +14,7 @@ enforce_gtid_consistency=ON
 ```
 - Binlog: 변경 데이터 추적용
 - GTID (Global Transaction ID): MySQL의 각 트랜잭션에 부여되는 전역 고유 ID
-- `enforce_gtid_consistency`: GTID 모드에서 모든 트랜잭션이 GTID를 지원하도록 강제하는 옵션
+- `enforce_gtid_consistency`: GTID 모드에서 모든 트랜잭션이 GTID를 지원하도록 강제하는 옵션  
 🎈 Debezium은 Binlog(변경 로그)를 읽으면서 트랜잭션 단위로 정확하게 데이터 변경을 추적해야 합니다.
 - 만약 GTID가 일관되지 않으면:
 > - 서버 재시작, 스냅샷 후 이어서 읽을 때 위치가 꼬일 수 있음
