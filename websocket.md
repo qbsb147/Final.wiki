@@ -36,11 +36,11 @@ public class WebSocketConfig implements WebSocketConfigurer {
 - 따라서 WebSocket 연결 요청은
 👉 🔐 JWT 등 인증 정보를 직접 검증해야 함
 
-##💻 Front (React 기준)
-###📦 sockjs-client 설치
+## 💻 Front (React 기준)
+### 📦 sockjs-client 설치
 `npm i sockjs-client`
 
-##⚡ Vite 설정
+## ⚡ Vite 설정
 vite.config.js → global 설정 추가
 
 ```javascript
