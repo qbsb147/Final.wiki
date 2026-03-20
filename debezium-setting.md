@@ -47,7 +47,7 @@ SHOW GRANTS FOR 'example_user'@'%';
 왜 모두 필요한가?
 1. Debezium이 초기 스냅샷을 가져올 때 → SELECT
 2. 실시간 Binlog 구독할 때 → REPLICATION SLAVE
-3. Binlog 위치, 서버 상태 확인 → REPLICATION CLIENT
+3. Binlog 위치, 서버 상태 확인 → REPLICATION CLIENT  
 💡 순서 중요: MySQL 설정 → 서버 재시작 → 계정/권한 생성
 
 ### 🔹 MySQL 설정 확인용 쿼리
