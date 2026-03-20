@@ -1,7 +1,7 @@
 ## 📡 이벤트 스트리밍
 
 <details>
-<summary>개발 환경 구축</summary>
+<summary>⚙️ 개발 환경 구축</summary>
 
 ### Websocket
 - ⚙️ [설정](./websocket/setting)
@@ -19,10 +19,10 @@
 </details>
 
 <details>
-<summary>기능 구현</summary>
+<summary>🧩 기능 구현</summary>
 
-### 🧩 이벤트리스너(Spring)
-- [EventListener](./spring/eventListener)
+### 이벤트리스너(Spring)
+- 🧩 [EventListener](./spring/eventListener)
 
 ### Pub/Sub 기반 메세지 처리(Redis)
 - 🧩 [Pub/Sub](./redis/PubSub)
