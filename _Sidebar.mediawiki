@@ -1,17 +1,18 @@
-= 📚 APM Project =
+## ▼ Sprint 2
 
-== 🧩 Overview ==
-* [[Home|소개]]
-* [[Architecture|아키텍처]]
+- 📌 Goal
+- 🎬 Scenario
+  - ✏️ Create Post
+  - 🔍 Search
+- ⚠️ Notes
 
-== 🔍 Tracing ==
-* [[ThreadLocal|ThreadLocal]]
-* [[TraceId|TraceId]]
+---
 
-== ⚡ Performance ==
-* [[AOP|AOP]]
-* [[Metrics|Metrics]]
+## ▼ API Docs
 
-== 📡 Infra ==
-* [[Kafka|Kafka]]
-* [[Redis|Redis]]
+- 🔐 Auth
+  - Github OAuth
+    - Parameter
+    - Response
+
+- 📮 [Postman Docs](./Postman)
