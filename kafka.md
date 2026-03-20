@@ -1,6 +1,6 @@
 ## 📡 Kafka 설치 및 실행
 ### 1. Kafka 다운로드
-👉 https://kafka.apache.org/community/downloads/
+👉 [Kafka.apache 다운로드 경로](https://kafka.apache.org/community/downloads/)
 Archived Releases → 4.1.1 선택
 Binary download 다운로드
 💡 Docker가 아닌 로컬 환경 실행 기준이기 때문에 Binary 사용
