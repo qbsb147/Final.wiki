@@ -29,3 +29,7 @@ spring:
     redis:
       host: localhost
       port: 6379
+```
+
+## 🔍 한 줄 정리
+👉 Redis 실행 후 `PONG` 확인 + Spring Redis 의존성 및 설정 추가하면 끝
