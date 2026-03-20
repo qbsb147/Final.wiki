@@ -1,12 +1,17 @@
-#WeView
-주간 회고
-<details>
-<summary> 1주차 주간 회고</summary>
-<div markdown="1">
-WEEK 1 팀 회고록-WEEK-1-팀-회고록]]
-WEEK 1 개인 회고록 김승헌-WEEK-1-개인 회고록 김승현]]
-WEEK 1 개인 회고록 김우석 김우석]]-WEEK-1-개인회고록
-WEEK 1 개인 회고록 김지원 회고록-김지원]]-WEEK-1-개인
-[[ WEEK 1 개인 회고록 김태훈 |-WEEK-1-개인 회고록 김태훈]]
-</div>
-</details>>
+= 📚 APM Project =
+
+== 🧩 Overview ==
+* [[Home|소개]]
+* [[Architecture|아키텍처]]
+
+== 🔍 Tracing ==
+* [[ThreadLocal|ThreadLocal]]
+* [[TraceId|TraceId]]
+
+== ⚡ Performance ==
+* [[AOP|AOP]]
+* [[Metrics|Metrics]]
+
+== 📡 Infra ==
+* [[Kafka|Kafka]]
+* [[Redis|Redis]]
