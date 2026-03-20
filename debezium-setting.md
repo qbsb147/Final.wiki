@@ -52,6 +52,46 @@ REPLICATION CLIENT | 복제 상태 확인용. Debezium이 Binlog 위치, GTID �
 3. Binlog 위치, 서버 상태 확인 → REPLICATION CLIENT
 💡 순서 중요: MySQL 설정 → 서버 재시작 → 계정/권한 생성
 
+### 🔹 MySQL 설정 확인용 쿼리
+```sql
+-- Binlog 활성화 여부
+SHOW VARIABLES LIKE 'log_bin';
+
+-- Binlog 포맷 (ROW, STATEMENT, MIXED)
+SHOW VARIABLES LIKE 'binlog_format';
+
+-- 서버 ID
+SHOW VARIABLES LIKE 'server_id';
+
+-- ROW 기반 Binlog에서 이미지(전체/부분) 설정
+SHOW VARIABLES LIKE 'binlog_row_image';
+
+-- Binlog 파일 경로
+SHOW VARIABLES LIKE 'log_bin_basename';
+
+-- GTID 활성화 여부
+SHOW VARIABLES LIKE 'gtid_mode';
+
+-- GTID 일관성 강제 여부
+SHOW VARIABLES LIKE 'enforce_gtid_consistency';
+```
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+변수 | 의미
+-- | --
+log_bin | Binlog 활성화 여부
+binlog_format | Binlog 기록 방식 (Debezium은 ROW 권장)
+server_id | MySQL 서버 고유 ID (Debezium connector에서 필요)
+binlog_row_image | ROW 포맷에서 얼마나 많은 컬럼을 기록할지 (FULL 권장)
+log_bin_basename | Binlog 파일 기본 경로
+gtid_mode | GTID 사용 여부
+enforce_gtid_consistency | GTID 일관성 강제 여부
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+
 ### 3️⃣ Kafka Connect Standalone 설정
 파일: `config/connect-standalone.properties`
 ```properties
