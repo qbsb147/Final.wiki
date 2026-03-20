@@ -24,7 +24,7 @@ database.password=password
 
 # Server ID / Prefix
 database.server.id=12345
-database.server.name=<<your-servername>>
+database.server.name=example_server
 
 # History Topic
 database.history.kafka.bootstrap.servers=localhost:9092
