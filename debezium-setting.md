@@ -34,18 +34,27 @@ GRANT SELECT, REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO 'example_user'@'%'
 -- 권한 확인
 SHOW GRANTS FOR 'example_user'@'%';
 ```
-<html>  
-<body>  
-<!--StartFragment--><html><head></head><body>  
-권한 | 역할  
--- | --  
-SELECT | 일반 테이블 조회 가능. 초기 스냅샷(snapshots) 시 테이블 데이터 읽기 필요  
-REPLICATION SLAVE | Binlog 읽기 권한. MySQL 복제(Master → Slave)용 권한과 동일. Debezium이 실시간 변경 추적 시 필요  
-REPLICATION CLIENT | 복제 상태 확인용. Debezium이 Binlog 위치, GTID 등을 확인할 때 사용  
-  
-</body></html><!--EndFragment-->  
-</body>  
-</html>  
+### 권한 및 역할
+
+| 권한 | 역할 |
+|------|------|
+| SELECT | 일반 테이블 조회 가능. 초기 스냅샷(snapshots) 시 테이블 데이터 읽기 필요 |
+| REPLICATION SLAVE | Binlog 읽기 권한. MySQL 복제(Master → Slave)용 권한과 동일. Debezium이 실시간 변경 추적 시 필요 |
+| REPLICATION CLIENT | 복제 상태 확인용. Debezium이 Binlog 위치, GTID 등을 확인할 때 사용 |
+
+---
+
+### MySQL 변수 확인
+
+| 변수 | 의미 |
+|------|------|
+| log_bin | Binlog 활성화 여부 |
+| binlog_format | Binlog 기록 방식 (Debezium은 ROW 권장) |
+| server_id | MySQL 서버 고유 ID (Debezium connector에서 필요) |
+| binlog_row_image | ROW 포맷에서 얼마나 많은 컬럼을 기록할지 (FULL 권장) |
+| log_bin_basename | Binlog 파일 기본 경로 |
+| gtid_mode | GTID 사용 여부 |
+| enforce_gtid_consistency | GTID 일관성 강제 여부 |
 왜 모두 필요한가?
 1. Debezium이 초기 스냅샷을 가져올 때 → SELECT
 2. 실시간 Binlog 구독할 때 → REPLICATION SLAVE
@@ -75,22 +84,15 @@ SHOW VARIABLES LIKE 'gtid_mode';
 -- GTID 일관성 강제 여부
 SHOW VARIABLES LIKE 'enforce_gtid_consistency';
 ```
-<html>  
-<body>  
-<!--StartFragment--><html><head></head><body>  
-변수 | 의미  
--- | --  
-log_bin | Binlog 활성화 여부  
-binlog_format | Binlog 기록 방식 (Debezium은 ROW 권장)  
-server_id | MySQL 서버 고유 ID (Debezium connector에서 필요)  
-binlog_row_image | ROW 포맷에서 얼마나 많은 컬럼을 기록할지 (FULL 권장)  
-log_bin_basename | Binlog 파일 기본 경로  
-gtid_mode | GTID 사용 여부  
-enforce_gtid_consistency | GTID 일관성 강제 여부  
-
-</body></html><!--EndFragment-->  
-</body>  
-</html>  
+| 변수 | 의미 |
+|------|------|
+| log_bin | Binlog 활성화 여부 |
+| binlog_format | Binlog 기록 방식 (Debezium은 ROW 권장) |
+| server_id | MySQL 서버 고유 ID (Debezium connector에서 필요) |
+| binlog_row_image | ROW 포맷에서 얼마나 많은 컬럼을 기록할지 (FULL 권장) |
+| log_bin_basename | Binlog 파일 기본 경로 |
+| gtid_mode | GTID 사용 여부 |
+| enforce_gtid_consistency | GTID 일관성 강제 여부 |
 
 ### 3️⃣ Kafka Connect Standalone 설정
 파일: `config/connect-standalone.properties`
