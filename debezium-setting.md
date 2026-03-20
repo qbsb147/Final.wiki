@@ -1,5 +1,17 @@
-## ⚙️ Debezium 설정 (Standalone 기준, 예시용)
+## 📡 Debezium + MySQL 설정 가이드 (Standalone 기준)
 💡 실습 환경: 단일 서버에서 Kafka Connect Standalone 모드로 Debezium MySQL Connector 실행
+
+### 1️⃣ MySQL 서버 설정
+Debezium이 MySQL의 변경 데이터를 읽으려면 다음 옵션이 필요합니다.  
+Windows: my.ini / Linux: my.cnf  
+```INI
+# Binlog 활성화
+log_bin=mysql-bin
+
+# GTID 활성화
+gtid_mode=ON
+enforce_gtid_consistency=ON
+
 
 ### 1️⃣ Kafka Connect Standalone 설정
 파일: `config/connect-standalone.properties`
