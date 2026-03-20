@@ -1,18 +1,18 @@
-## ▼ Sprint 2
+## ▼ 2주차 스프린트 계획
 
-- 📌 Goal
-- 🎬 Scenario
-  - ✏️ Create Post
-  - 🔍 Search
-- ⚠️ Notes
+- **2주차 목표**
+- **데모 시나리오**
+  - 글을 등록하는 상황
+  - 검색을 하는 상황
+- **유의할 점**
 
 ---
 
-## ▼ API Docs
+## ▼ API 문서
 
-- 🔐 Auth
+- **사용자 인증**
   - Github OAuth
     - Parameter
     - Response
 
-- 📮 [Postman Docs](./Postman)
+- [POSTMAN API 문서 바로가기](./Postman)
