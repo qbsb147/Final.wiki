@@ -3,13 +3,13 @@
 메시지 조회 시 읽음 처리 작업을 비동기로 분리하여 **빠른 응답 시간(Latency)** 제공
 
 ### 🧩 사용되는 매개변수
-public record ChatReadEvent(Long roomNo, UUID publicUuid) {}
+`public record ChatReadEvent(Long roomNo, UUID publicUuid) {}`  
 **불변 객체 record 활용**
 * roomNo : 채팅방 식별 번호
 * publicUuid : 사용자 식별 UUID
 
 ### 🔹 메시지 조회 시 이벤트 발행
-java```
+```java
 @Override
 public Page<MessageDto.Response> getMessages(Long roomNo, Pageable pageable) {
     ChatRoom chatRoom = chatRoomRepository.findById(roomNo)
@@ -65,9 +65,9 @@ public void handleChatReadEvent(ChatEvent.ChatReadEvent event) {
 * @Async : 이벤트 처리 메서드를 비동기로 실행
 * @EventListener : 이벤트를 수신하는 리스너 정의
 * 재처리 정책 (Pull 방식)
-* * retryCount : 최대 재시도 횟수(MAX_RETRY)
-* * waitTime : 재시도 대기 시간, 실패 시 2배로 증가 (지수적 백오프)
-* * 인터럽트 발생 시 현재 스레드에 신호 전달
+  * retryCount : 최대 재시도 횟수(MAX_RETRY)
+  * waitTime : 재시도 대기 시간, 실패 시 2배로 증가 (지수적 백오프)
+  * 인터럽트 발생 시 현재 스레드에 신호 전달
 
 ### ⚙️ 동작 흐름
 1. 클라이언트 요청 → 메시지 조회
