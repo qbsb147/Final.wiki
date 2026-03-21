@@ -68,8 +68,8 @@ sequenceDiagram
 * 멱등성(Idempotence) 활성화
 * Consumer에서 예외 발생 시 재처리 가능 → Exactly-Once 보장
 
-##🎧 Kafka Consumer 구현
-###🔹 Consumer 역할
+## 🎧 Kafka Consumer 구현
+### 🔹 Consumer 역할
 * Topic별 메시지를 수신하고 Service 로직 실행
 * 각 KafkaListener는 독립적으로 이벤트 처리
 
