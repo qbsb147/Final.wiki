@@ -52,8 +52,8 @@ public class ChatEventProducer {
 * 일반 큐와 달리 소비 후에도 기록이 남아 재처리 가능
 * Consumer Group을 사용하면 여러 소비자가 동시에 읽으면서 안정적 재처리 가능
 * 따라서 이벤트 기반 처리, 재시도, 지연 처리 등에 적합
-* Redis로 1초마다 pull하는 메서드 구현
 
+### Redis로 1초마다 pull하는 메서드 구현
 ```java
 @Service
 @RequiredArgsConstructor
