@@ -133,14 +133,6 @@ Consumer에서 메시지를 수신하면, 구독하고 있는 클라이언트(We
         userStateHandler.broadCast(publicUuid);
     }
 ```
-
-```yml
-spring:
-  kafka:
-    producer:
-      properties:
-        enable.idempotence: true
-```
 ## 🔑 핵심 포인트
 1. 블로킹 최소화: WebSocket 이벤트를 바로 처리하지 않고 Kafka를 통해 비동기 전달
 2. Exactly-Once 처리: Producer에서 멱등성을 활성화하여 Consumer 재처리 가능
