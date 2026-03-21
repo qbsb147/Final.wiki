@@ -3,7 +3,6 @@
 메시지가 읽혔음을 감지하면 해당 채팅방 구독자들에게 실시간으로 상태를 전파합니다.  
 즉, `읽음 처리 이벤트` → `Kafka` → `Consumer` → `WebSocket` 전파까지 연결하는 흐름입니다.
 즉, 읽음 처리 이벤트 → Kafka → Consumer → WebSocket 전파까지 연결하는 흐름입니다.
-***
 ## 🔹 Kafka Topic 설정
 Debezium MySQL Source Connector에서 설정한 값을 기준으로 토픽을 구독합니다.
 
@@ -26,9 +25,6 @@ public void consumeChatReadDebeziumEvent(String payload) throws IOException {
 ```
 **💡 설명:**  
 Debezium이 MySQL 테이블 변화를 감지하면, 토픽에 메시지를 발행하고 해당 메서드가 이를 소비합니다.
-
-***
-
 ## 🔹 메시지 읽음 처리 로직
 ```java
 public void chatReadDebezium(String payload) throws IOException {
