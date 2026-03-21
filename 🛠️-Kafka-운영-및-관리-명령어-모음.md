@@ -1,6 +1,10 @@
 # 📡 Kafka & Kafka Connect Wiki Guide
 ## Kafka 설치 및 스토리지 초기화
 ### UUID 생성 및 스토리지 포맷
+
+⚠️ **주의:** 아래 명령어들은 **Windows 환경 전용**입니다.  
+Linux/Mac에서는 경로(`.\bin\windows\`)와 `.bat` 대신 `./bin/kafka-...` 스크립트를 사용해야 합니다.
+
 ```bat
 REM UUID 생성
 .\bin\windows\kafka-storage.bat random-uuid
@@ -96,7 +100,7 @@ curl -X POST http://localhost:8083/connectors/example_server/tasks/0/restart
 ```
 
 ## Kafka Connect → Kafka 브로커 → Consumer 흐름
-```Mermaid
+```mermaid
 sequenceDiagram
     participant MySQL
     participant Connect as Kafka Connect (8083)
