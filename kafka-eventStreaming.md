@@ -64,7 +64,7 @@ sequenceDiagram
     }
 }
 ```
-✅ spring.kafka.producer.properties.enable.idempotence: true
+✅ `spring.kafka.producer.properties.enable.idempotence: true`
 * 멱등성(Idempotence) 활성화
 * Consumer에서 예외 발생 시 재처리 가능 → Exactly-Once 보장
 
