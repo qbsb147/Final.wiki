@@ -11,7 +11,7 @@ TCP(Transmission Control Protocol)를 기반으로 동작합니다.
 - 메시지 순서 보장  
 - 양방향(Full-Duplex) 통신 가능  
 
-## 🔹 특징
+## 특징
 
 ### 🔄 양방향 통신 (Full-Duplex)
 - 클라이언트 → 서버 뿐만 아니라  
@@ -42,7 +42,7 @@ TCP(Transmission Control Protocol)를 기반으로 동작합니다.
 - 패킷(Packet)은 네트워크 계층 단위  
 - 프레임(Frame)은 WebSocket 프로토콜 단위  
 
-## 🔹 동작 방식
+## 동작 방식
 
 ### 📊 전체 흐름
 
@@ -56,7 +56,7 @@ sequenceDiagram
     Client->>Server: 메시지 전송 (Frame)
     Server->>Client: 메시지 전송 (Frame)
 ```
-## 🔹 WebSocket 연결 (Handshake)
+## WebSocket 연결 (Handshake)
 
 WebSocket은 **HTTP 기반으로 연결을 시작한 후 프로토콜을 업그레이드**합니다.
 
@@ -78,21 +78,21 @@ Connection: Upgrade
 Sec-WebSocket-Accept: generatedKey
 ```
 
-💡 의미:
+의미:
 - `Upgrade: websocket` → WebSocket으로 전환 승인  
 - `101 Switching Protocols` → 프로토콜 전환 완료  
 
 👉 이 이후부터는 HTTP가 아닌 WebSocket 프로토콜로 통신  
 
-## 🔹 프로토콜
+## 프로토콜
 
 - `ws://` → 일반 WebSocket  
 - `wss://` → 보안 WebSocket (TLS 적용)
 
-💡 관계:
+관계:
 > **ws : wss = http : https**
 
-## 🔹 이벤트
+## 이벤트
 
 WebSocket 연결 후 다음 이벤트 사용 가능:
 
@@ -101,27 +101,27 @@ WebSocket 연결 후 다음 이벤트 사용 가능:
 - `error` → 오류 발생  
 - `close` → 연결 종료  
 
-## 🔹 장점
+## 장점
 
-- ⚡ 실시간 양방향 통신  
-- 🔄 서버 Push 가능  
-- 💸 Polling 제거로 네트워크 비용 절감  
-- 🎯 채팅, 알림, 게임 등에 적합  
+- 실시간 양방향 통신  
+- 서버 Push 가능  
+- Polling 제거로 네트워크 비용 절감  
+- 채팅, 알림, 게임 등에 적합  
 
-## 🔹 한계점
+## 한계점
 
-### 🧠 상태 관리 필요
+### 상태 관리 필요
 - 연결을 계속 유지해야 하므로 서버에서 상태 관리 필요  
 
-### 💸 서버 부하 증가
+### 서버 부하 증가
 - 많은 연결을 동시에 유지해야 함  
 
-### 🐞 에러 처리 한계
+### 에러 처리 한계
 - 연결이 끊어진 이유를 정확히 알기 어려움  
 
-### 🔁 재연결 처리 필요
+### 재연결 처리 필요
 - 자동 재연결 지원 ❌  
 - 클라이언트에서 직접 구현 필요  
 
-### 🌐 브라우저 의존성
+### 브라우저 의존성
 - HTML5 기반 → 구형 브라우저 미지원  
