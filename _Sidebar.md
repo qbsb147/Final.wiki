@@ -9,6 +9,7 @@
 ### Kafka
 - 📦 [설치법](./kafka-install)
 - ⚙️ [설정](./kafka-setting)
+- 🛠️ [운영 및 관리 명령어](./kafka-command)
 
 ### Redis
 - 📦 [설치법](./redis-install)
