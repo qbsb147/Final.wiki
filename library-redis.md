@@ -32,8 +32,6 @@ Redis는 **메모리 기반(In-Memory) Key-Value 데이터 저장소**이다.
   - 모든 쓰기 명령을 로그로 저장
   - 데이터 유실 최소화
 
-> 출처: https://inpa.tistory.com/entry/REDIS-📚-개념-소개-사용처-캐시-세션-한눈에-쏙-정리
-
 ## 📌 Redis가 빠른 이유
 
 일반적인 DB는 디스크에서 데이터를 읽어오기 때문에  
