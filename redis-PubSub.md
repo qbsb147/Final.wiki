@@ -86,6 +86,8 @@ public class ChatEventProducer {
     * `consumer1` : 해당 그룹 내 소비자 이름
     * 여러 소비자가 동시에 Stream을 읽고 처리 가능
 
+* `MapRecord<String, Object, Object>`
+
 | 타입              | 의미                                                               |
 | --------------- | ---------------------------------------------------------------- |
 | `String`        | Stream의 key, 즉 Stream 이름(`chat_read_stream`)                     |
