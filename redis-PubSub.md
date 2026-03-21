@@ -20,7 +20,11 @@ public Page<MessageDto.Response> getMessages(Long roomNo, Pageable pageable) {
 ```
 * chatEventProducer.sendReadEvent() 메서드를 호출
 
-### 🏗️ 이벤트 리스너 구현
+### 🏗️ Pub/Sub 패턴 구현
+
+### Pub/Sub = 발행자(Publisher)가 메시지를 발행하면, 구독자(Subscriber)가 이를 받아 처리하는 구조
+* Redis로 10초마다 pull하는 메서드 구현
+
 ```java
 @Service
 @RequiredArgsConstructor
