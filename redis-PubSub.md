@@ -53,8 +53,8 @@ public class ChatEventProducer {
 ```java
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class ChatReadEventConsumer {
-
     private final RedisTemplate<String, String> redisTemplate;
     private final MessageReadStatusRepository messageReadStatusRepository;
 
@@ -65,18 +65,20 @@ public class ChatReadEventConsumer {
 
     @Scheduled(fixedDelay = 1000)
     public void consume() {
-        // 1️⃣ Pending 메시지 먼저 처리 (재처리)
-        List<MapRecord<String, Object, Object>> pendingMessages =
-                redisTemplate.opsForStream().pending(STREAM_KEY, GROUP)
-                             .stream()
-                             .map(entry -> redisTemplate.opsForStream()
-                                     .range(STREAM_KEY, Range.closed(entry.getId(), entry.getId())))
-                             .flatMap(List::stream)
-                             .toList();
+        // Pending 메시지 먼저 처리 (재처리)
+        PendingMessagesSummary pending = redisTemplate.opsForStream().pending(STREAM_KEY, GROUP);
 
-        processMessages(pendingMessages);
+        // Pending 메시지별 처리
+        pending.getPendingMessagesPerConsumer().forEach((consumer, msgId) -> {
+            // msgId는 Long 하나
+            List<MapRecord<String, Object, Object>> records =
+                    redisTemplate.opsForStream()
+                            .range(STREAM_KEY, Range.closed(msgId.toString(), msgId.toString()));
 
-        // 2️⃣ 새로 들어온 메시지 읽기
+                // records 처리
+                processMessages(records);
+        });
+        // 새로 들어온 메시지 읽기
         List<MapRecord<String, Object, Object>> newMessages =
                 redisTemplate.opsForStream().read(
                         Consumer.from(GROUP, CONSUMER),
@@ -123,6 +125,10 @@ public class ChatReadEventConsumer {
 * **메시지 읽기**
     * `StreamReadOptions.empty().count(10)` : 최대 10개씩 읽기
     * `StreamOffset.fromStart("chat_read_stream")` : Stream 처음부터 읽기
+* **Pending 메시지 처리**
+    * 처리 실패 시 ACK를 하지 않은 메시지는 Pending 상태로 남음
+    * 다음 스케줄에서 Pending 메시지를 먼저 읽어 재처리 가능
+    * 이를 통해 안정적인 재처리와 중복 처리 방지 가능
 * **데이터 변환**
     * Redis Stream은 String 객체만 저장 → Map에서 읽어 Long, UUID로 변환
 * **읽음 처리**
@@ -133,5 +139,6 @@ public class ChatReadEventConsumer {
     * 예외 발생 시 로그 기록, 다음 스케줄에서 다시 처리 가능
 ### ⚙️ 특징
 * 주기적으로 Stream을 읽는 Pull 방식 소비자
+* Pending 메시지 먼저 처리하여 안정적인 재처리 보장
 * Redis Stream + Consumer Group으로 안정적 재처리 가능
 * 메시지 처리 실패 시 다시 읽어서 재처리 가능, 중복 처리 방지 위해 ACK 필요
