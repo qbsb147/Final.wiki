@@ -23,7 +23,6 @@ public Page<MessageDto.Response> getMessages(Long roomNo, Pageable pageable) {
 ### 🏗️ Pub/Sub 패턴 구현
 
 ### Pub/Sub = 발행자(Publisher)가 메시지를 발행하면, 구독자(Subscriber)가 이를 받아 처리하는 구조
-* Redis로 10초마다 pull하는 메서드 구현
 
 ```java
 @Service
@@ -53,6 +52,7 @@ public class ChatEventProducer {
 * 일반 큐와 달리 소비 후에도 기록이 남아 재처리 가능
 * Consumer Group을 사용하면 여러 소비자가 동시에 읽으면서 안정적 재처리 가능
 * 따라서 이벤트 기반 처리, 재시도, 지연 처리 등에 적합
+* Redis로 1초마다 pull하는 메서드 구현
 
 ```java
 @Service
