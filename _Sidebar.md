@@ -1,7 +1,7 @@
 ## 📡 이벤트 스트리밍
 
 <details>
-<summary>⚙️ 개발 환경 구축</summary>
+<summary>⚙️ 개발 환경 구축<summary>
 
 ### Websocket
 - ⚙️ [설정](./websocket-setting)
